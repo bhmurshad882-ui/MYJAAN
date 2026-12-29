@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050811">
+<title>Happy Birthday, JAAN | A Surprise by Shadab Malik</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200..800&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#050811;
+    --bg-2:#0a1224;
+    --bg-3:#111f3a;
+    --fg:#f8f5ee;
+    --muted:#dfd6bc;
+    --accent:#f3d27a;
+    --accent-2:#d4af37;
+    --gold-deep:#9a7322;
+    --gold-soft:#fbe7a1;
+    --sky:#60a5fa;
+    --sky-soft:#93c5fd;
+    --amber:#f59e0b;
+    --card:rgba(212,175,55,0.06);
+    --border:rgba(212,175,55,0.28);
+    --gold:#f3d27a;
+  }
+  *{-webkit-font-smoothing:antialiased; -webkit-tap-highlight-color: transparent; box-sizing:border-box;}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Manrope',sans-serif;overflow-x:hidden}
+
+  @media (hover: none) {
+    body { cursor: auto !important; }
+    .gift-box, .gallery-frame, .memory-card, .btn-glow { cursor: pointer !important; }
+  }
+
+  .font-regal{font-family:'Cinzel',serif}
+  .font-display{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144}
+  .font-vibes{font-family:'Great Vibes',cursive}
+  .font-serif-italic{font-family:'Cormorant Garamond',serif;font-style:italic}
+
+  /* Luxury Midnight Gradient Background */
+  .hero-bg{
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(212,175,55,0.11), transparent 45%),
+      radial-gradient(ellipse at 85% 75%, rgba(56,189,248,0.10), transparent 50%),
+      linear-gradient(135deg, #050811 0%, #0a1224 38%, #111f3a 68%, #070d1c 100%);
+  }
+
+  /* Subtle Ambient Orbs */
+  .orb{position:absolute;border-radius:50%;filter:blur(48px);opacity:0.16;pointer-events:none;animation:orbFloat 20s ease-in-out infinite; will-change: transform;}
+  @keyframes orbFloat{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(40px,-50px) scale(1.12)}
+    66%{transform:translate(-30px,40px) scale(0.92)}
+  }
+
+  /* Luxury Intro Gift Box */
+  .intro-overlay{
+    position:fixed;inset:0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(212,175,55,0.14), transparent 50%),
+      linear-gradient(135deg,#050811,#0a1224,#111f3a);
+    z-index:1000;display:flex;align-items:center;justify-content:center;
+    transition:opacity 1s ease,visibility 1s ease;
+  }
+  .intro-overlay.hidden-intro{opacity:0;visibility:hidden;pointer-events:none}
+  .gift-box{position:relative;width:142px;height:142px;animation:float 3s ease-in-out infinite;margin:0 auto;perspective:1000px; will-change: transform; cursor:pointer;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .gift-box .lid{position:absolute;top:0;left:-7px;right:-7px;height:42px;background:linear-gradient(135deg,#1d3157,#0c172e);border-radius:8px;transition:transform 0.6s cubic-bezier(.68,-0.55,.27,1.55);z-index:3;box-shadow:0 6px 20px rgba(0,0,0,0.55);border:1px solid rgba(243,210,122,0.45)}
+  .gift-box .body{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(145deg,#142544,#070e1d);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.6);border:1px solid rgba(243,210,122,0.35)}
+  .gift-box .ribbon-v{position:absolute;left:50%;top:0;bottom:0;width:16px;background:linear-gradient(180deg,#fbe7a1,#d4af37,#9a7322);transform:translateX(-50%);z-index:2}
+  .gift-box .ribbon-h{position:absolute;left:-7px;right:-7px;top:17px;height:14px;background:linear-gradient(90deg,#9a7322,#fbe7a1,#d4af37,#9a7322);z-index:4;border-radius:2px}
+  .gift-box .bow{position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:38px;color:#f3d27a;z-index:5;text-shadow:0 0 22px rgba(243,210,122,.75),0 0 42px rgba(96,165,250,.35);animation:wiggle 2.2s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}}
+
+  .gift-box:hover .lid{transform:translateY(-8px) rotate(-3deg);}
+
+  /* Ambient Falling Gold Sparkles */
+  .sparkle-drop{position:fixed;top:-30px;pointer-events:none;z-index:5;animation:fall linear infinite; will-change: transform;}
+  @keyframes fall{
+    0%{transform:translateY(-30px) translateX(0) rotate(0deg);opacity:0}
+    10%{opacity:.8}
+    90%{opacity:.75}
+    100%{transform:translateY(110vh) translateX(24px) rotate(360deg);opacity:0}
+  }
+
+  /* Ambient Floating Glow Motes */
+  .mote{position:fixed;border-radius:50%;pointer-events:none;z-index:4;animation:moteFloat linear infinite; will-change: transform;}
+  @keyframes moteFloat{
+    0%{transform:translateY(110vh) translateX(0);opacity:0}
+    12%{opacity:0.5}
+    88%{opacity:0.5}
+    100%{transform:translateY(-100px) translateX(18px);opacity:0}
+  }
+
+  /* Hero Photo Frame */
+  .photo-frame{position:relative;animation:floatY 6s ease-in-out infinite; will-change: transform;}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .photo-frame::before,.photo-frame::after{content:'';position:absolute;width:54px;height:54px;z-index:3;transition:all .5s}
+  .photo-frame::before{top:-12px;left:-12px;border-top:3px solid var(--accent);border-left:3px solid var(--accent)}
+  .photo-frame::after{bottom:-12px;right:-12px;border-bottom:3px solid var(--accent);border-right:3px solid var(--accent)}
+
+  /* Royal Birthday King Badge */
+  .king-badge{
+    position:absolute; top:-22px; right:-18px;
+    background:linear-gradient(135deg, #fbe7a1 0%, #d4af37 55%, #9a7322 100%);
+    color:#070d1c;
+    padding:10px 20px; border-radius:999px;
+    font-family:'Cinzel',serif; font-weight:700; font-size:0.78rem; letter-spacing:0.1em;
+    text-transform:uppercase;
+    box-shadow:0 8px 25px rgba(212,175,55,0.45);
+    border:1px solid rgba(255,255,255,0.5);
+    z-index:20; transform:rotate(6deg);
+    animation:badgePulse 3s ease-in-out infinite;
+    display:inline-flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  @keyframes badgePulse{
+    0%,100%{transform:rotate(6deg) scale(1)}
+    50%{transform:rotate(6deg) scale(1.04)}
+  }
+
+  /* Reveal Animations */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity 0.95s cubic-bezier(.2,.8,.2,1),transform 0.95s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in-view{opacity:1;transform:translateY(0)}
+
+  /* Text Mask Reveal */
+  .mask-reveal{overflow:hidden;display:block}
+  .mask-reveal > *{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in-view .mask-reveal > *{transform:translateY(0)}
+
+  /* Gold Shimmer Text */
+  .color-shift{
+    background:linear-gradient(90deg,#f3d27a,#fff6d6,#93c5fd,#d4af37,#f3d27a);
+    background-size:300% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:colorShift 7s linear infinite;
+  }
+  @keyframes colorShift{to{background-position:300% center}}
+
+  /* Parchment Letter Paper */
+  .letter-paper{
+    background:linear-gradient(145deg,#faf6ec 0%,#f2ead7 100%);
+    color:#14213d;
+    box-shadow:0 28px 65px rgba(0,0,0,.65), 0 0 0 1px rgba(212,175,55,0.35);
+    position:relative;
+    background-image:
+      linear-gradient(145deg,rgba(250,246,236,0.97),rgba(242,234,215,0.97)),
+      repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(20,33,61,.055) 30px,rgba(20,33,61,.055) 31px);
+    transform:rotate(-0.6deg);
+    transition:transform .6s ease, box-shadow .6s ease;
+    border-radius:6px;
+  }
+  .letter-paper:hover{transform:rotate(0deg);box-shadow:0 32px 75px rgba(0,0,0,.7), 0 0 40px rgba(212,175,55,0.18);}
+
+  /* Royal Wax Seal */
+  .wax-seal{
+    position:absolute;top:-32px;right:34px;width:78px;height:78px;
+    background:radial-gradient(circle at 35% 30%, #fbe7a1, #d4af37 55%, #8a641c 100%);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:#0a1224;
+    box-shadow:0 10px 25px rgba(0,0,0,0.45), 0 0 25px rgba(212,175,55,0.4);
+    z-index:10;animation:sealPulse 3.2s ease-in-out infinite;
+    border:2px dashed rgba(10,18,36,0.35);
+  }
+  @keyframes sealPulse{
+    0%,100%{transform:scale(1) rotate(0deg)}
+    50%{transform:scale(1.05) rotate(4deg)}
+  }
+
+  /* Memory Cards */
+  .memory-card{
+    background:linear-gradient(145deg,rgba(17,31,58,0.65),rgba(10,18,36,0.85));
+    border:1px solid var(--border);
+    border-radius:10px;
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    position:relative;overflow:hidden;
+    backdrop-filter:blur(8px);
+  }
+  .memory-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at top right, rgba(243,210,122,0.12), transparent 55%);
+    pointer-events:none;
+  }
+  .memory-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,0.45), 0 0 24px rgba(212,175,55,0.14);}
+  .memory-card:active{transform:scale(0.98);border-color:var(--accent);}
+  .memory-card .icon{transition:transform .4s;animation:iconFloat 4.2s ease-in-out infinite}
+  @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .memory-card:nth-child(1) .icon{color:#f3d27a;text-shadow:0 0 18px rgba(243,210,122,.45)}
+  .memory-card:nth-child(2) .icon{color:#93c5fd;text-shadow:0 0 18px rgba(147,197,253,.45)}
+  .memory-card:nth-child(3) .icon{color:#fbe7a1;text-shadow:0 0 18px rgba(251,231,161,.45)}
+  .memory-card:nth-child(4) .icon{color:#60a5fa;text-shadow:0 0 18px rgba(96,165,250,.45)}
+  .memory-card:nth-child(5) .icon{color:#d4af37;text-shadow:0 0 18px rgba(212,175,55,.45)}
+  .memory-card:nth-child(6) .icon{color:#38bdf8;text-shadow:0 0 18px rgba(56,189,248,.45)}
+
+  /* Royal Birthday Cake */
+  .cake-container{position:relative;width:300px;height:365px;margin:0 auto;animation:floatY 4.5s ease-in-out infinite; will-change: transform;}
+  .cake-aura{position:absolute;top:-35px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle, rgba(212,175,55,0.22), rgba(96,165,250,0.08) 45%, transparent 70%);z-index:-1;animation:pulseAura 4s ease-in-out infinite}
+  @keyframes pulseAura{0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+  .cake-plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:292px;height:18px;background:linear-gradient(180deg,#fbe7a1 0%,#d4af37 45%,#5e4512 100%);border-radius:50% / 100%;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+  .cake-tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:8px;border:1px solid rgba(243,210,122,0.28)}
+  .cake-tier.bottom{bottom:14px;width:244px;height:96px;background:linear-gradient(180deg,#1a2f56 0%,#0f1e3a 55%,#070e1d 100%);box-shadow:inset 0 -12px 0 rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.4)}
+  .cake-tier.middle{bottom:106px;width:192px;height:78px;background:linear-gradient(180deg,#f3d27a 0%,#d4af37 52%,#9a7322 100%);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 6px 16px rgba(0,0,0,.35)}
+  .cake-tier.top{bottom:181px;width:142px;height:68px;background:linear-gradient(180deg,#203864 0%,#10203d 58%,#091224 100%);box-shadow:inset 0 -10px 0 rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.35)}
+  .cake-frosting{position:absolute;top:-10px;left:-2px;right:-2px;height:18px;background:linear-gradient(180deg,#fff7df,#f3d27a);border-radius:50% 50% 0 0 / 100% 100% 0 0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .cake-dots{position:absolute;top:56%;left:8%;right:8%;height:8px;background-image:radial-gradient(circle,#f3d27a 2.2px,transparent 2.6px);background-size:22px 8px;background-repeat:repeat-x;opacity:.95}
+  .cake-tier.middle .cake-dots{background-image:radial-gradient(circle,#0a1224 2.2px,transparent 2.6px);opacity:.55}
+  .cake-dots.top-pos{top:34%}
+  .cake-topper{
+    position:absolute;top:-54px;left:50%;transform:translateX(-50%);
+    font-family:'Cinzel',serif;font-weight:700;font-size:26px;letter-spacing:0.24em;
+    color:#fbe7a1;
+    text-shadow:0 0 14px rgba(243,210,122,0.8),0 0 28px rgba(96,165,250,0.4);
+    z-index:10;white-space:nowrap;
+  }
+  .candles-row{position:absolute;bottom:246px;left:50%;transform:translateX(-50%);display:flex;gap:18px;z-index:5}
+  .candle{position:relative;width:10px;height:48px;background:repeating-linear-gradient(0deg,#d4af37 0 8px,#f8f5ee 8px 16px);border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .flame{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:13px;height:22px;background:radial-gradient(ellipse at 50% 80%,#fff 0%,#ffeb3b 25%,#f59e0b 62%,#ea580c 95%);border-radius:50% 50% 50% 50% / 70% 70% 40% 40%;box-shadow:0 0 18px #f59e0b,0 0 38px rgba(245,158,11,.55),0 0 60px rgba(234,88,12,.3);animation:flicker .15s ease-in-out infinite alternate;transform-origin:bottom center}
+  @keyframes flicker{0%{transform:translateX(-50%) scale(1,1) rotate(-3deg);opacity:1}100%{transform:translateX(-50%) scale(1.12,.94) rotate(3deg);opacity:.92}}
+  .flame.out{opacity:0;transform:translateX(-50%) scale(.3,.05);transition:all .6s ease-out}
+  .smoke{position:absolute;top:-30px;left:50%;width:6px;height:6px;background:rgba(248,245,238,.45);border-radius:50%;opacity:0;transform:translateX(-50%)}
+  .smoke.rise{animation:smoke 1.4s ease-out forwards}
+  @keyframes smoke{0%{opacity:.6;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-40px) scale(2.5)}}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(5,8,17,.94);backdrop-filter:blur(8px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:1.5rem}
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox-inner{display:flex;flex-direction:column;align-items:center;max-width:92vw;max-height:90vh}
+  .lightbox img{max-width:90vw;max-height:80vh;object-fit:contain;border-radius:6px;border:1px solid rgba(243,210,122,0.35);box-shadow:0 24px 80px rgba(0,0,0,.85),0 0 45px rgba(212,175,55,.18);transform:scale(.92);transition:transform .35s}
+  .lightbox.open img{transform:scale(1)}
+
+  /* Confetti Canvas */
+  #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:500}
+
+  /* Marquee */
+  .marquee{display:flex;animation:marquee 32s linear infinite;white-space:nowrap;width:max-content; will-change: transform;}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold-deep),var(--sky));border-radius:4px}
+
+  /* Hero Stats */
+  .number-stat{font-family:'Cinzel',serif;font-weight:500;font-size:3.25rem;line-height:1;background:linear-gradient(135deg,#fff6d6,#f3d27a,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;animation:statGlow 3.2s ease-in-out infinite}
+  @keyframes statGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(212,175,55,.28))}50%{filter:drop-shadow(0 0 18px rgba(243,210,122,.5))}}
+  .glow-text{text-shadow:0 0 24px rgba(243,210,122,.4),0 0 48px rgba(96,165,250,.2)}
+
+  /* Countdown */
+  .countdown-box{
+    background:linear-gradient(145deg,rgba(17,31,58,0.65),rgba(10,18,36,0.85));
+    border:1px solid var(--border);padding:1.5rem 0.75rem;border-radius:12px;
+    transition:all .3s;position:relative;overflow:hidden;
+    box-shadow:0 10px 28px rgba(0,0,0,0.35);
+  }
+  .countdown-num{font-family:'Cinzel',serif;font-weight:500;font-size:clamp(1.8rem,4.5vw,2.8rem);background:linear-gradient(180deg,#fff9e6,#f3d27a);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .3s}
+  .countdown-num.pulse{animation:numberPulse .5s ease}
+  @keyframes numberPulse{0%{transform:scale(1)}50%{transform:scale(1.18);filter:drop-shadow(0 0 14px var(--accent))}100%{transform:scale(1)}}
+
+  /* Toast */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,rgba(10,18,36,.96),rgba(17,31,58,.96));border:1px solid var(--accent-2);color:var(--fg);padding:13px 26px;border-radius:999px;font-size:0.95rem;letter-spacing:.03em;opacity:0;transition:all .4s;z-index:700;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 24px rgba(212,175,55,.2);pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Star Burst on candle blow */
+  .star-burst{position:fixed;pointer-events:none;z-index:600;font-size:22px;color:var(--accent);animation:starUp 2s ease-out forwards}
+  @keyframes starUp{0%{opacity:1;transform:translateY(0) scale(.5) rotate(0deg)}100%{opacity:0;transform:translateY(-190px) scale(1.4) rotate(120deg)}}
+
+  /* Animated Gold Gradient Text */
+  .gradient-text-anim{
+    background:linear-gradient(90deg, #ffffff, #fbe7a1, #d4af37, #93c5fd, #f3d27a, #fbe7a1);
+    background-size:300% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:textShimmer 6s linear infinite;
+    padding-right:0.14em;
+    padding-left:0.04em;
+  }
+  @keyframes textShimmer{to{background-position:300% center}}
+
+  /* Button Glow */
+  .btn-glow{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(17,31,58,0.65));
+    transition:all .35s ease;border-radius:999px;
+    border:1px solid var(--accent-2);
+    color:var(--accent);
+    cursor:pointer;
+  }
+  .btn-glow:hover{
+    background:linear-gradient(135deg,#fbe7a1,#d4af37);
+    color:#070d1c;
+    box-shadow:0 0 28px rgba(212,175,55,0.45);
+    transform:translateY(-2px);
+  }
+  .btn-glow:active{transform:scale(0.97)}
+
+  /* Name Glow */
+  .name-glow{animation:nameGlow 3.2s ease-in-out infinite}
+  @keyframes nameGlow{
+    0%,100%{filter:drop-shadow(0 0 16px rgba(212,175,55,.35)) drop-shadow(0 0 36px rgba(96,165,250,.18))}
+    50%{filter:drop-shadow(0 0 28px rgba(243,210,122,.6)) drop-shadow(0 0 55px rgba(96,165,250,.32))}
+  }
+
+  /* Typography Helpers */
+  .eyebrow { font-family:'Cinzel',serif; font-size: 0.78rem; letter-spacing: 0.28em; font-weight: 600; color: #f3d27a; text-transform: uppercase; }
+  .section-title { font-size: clamp(2.25rem, 5.5vw, 3.85rem); color: #ffffff; text-shadow: 0 4px 20px rgba(0,0,0,0.55); }
+  .body-text { font-size: 1.1rem; line-height: 1.8; color: #dfd6bc; }
+  .stat-label { font-family:'Cinzel',serif; font-size: 0.7rem; letter-spacing: 0.18em; color: #cbd5e1; text-transform: uppercase; font-weight: 600; }
+  .memory-card h3 { color: #fbe7a1; font-size: 1.5rem; }
+  .memory-card p { color: #d5dbe6; font-size: 1rem; line-height: 1.72; }
+  .final-wish { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.9; color: #ebe4d2; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+  .marquee-text { font-size: 1.9rem; letter-spacing:0.08em; }
+  .countdown-label { font-family:'Cinzel',serif; font-size: 0.7rem; letter-spacing: 0.2em; color: #f3d27a; text-transform: uppercase; font-weight: 600; }
+
+  /* ============================================== */
+  /* === ROYAL PORTRAIT GALLERY (8 PHOTOS) === */
+  /* ============================================== */
+  .gallery-float {
+    animation: galleryFloat 7s ease-in-out infinite;
+  }
+  @keyframes galleryFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .gallery-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, border-color 0.35s ease;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    background: rgba(10, 18, 36, 0.75);
+    padding: 8px;
+    cursor: pointer;
+  }
+  .gallery-frame::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(243, 210, 122, 0.28);
+    pointer-events: none;
+    z-index: 3;
+    border-radius: 6px;
+    transition: border-color 0.3s;
+  }
+  .gallery-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    z-index: 4;
+    border-color: var(--gold);
+  }
+  .gc-tl { top: 4px; left: 4px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 8px; }
+  .gc-tr { top: 4px; right: 4px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 8px; }
+  .gc-bl { bottom: 4px; left: 4px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 8px; }
+  .gc-br { bottom: 4px; right: 4px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 8px; }
+
+  .gallery-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .gallery-img-wrap::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(5,8,17,0.82) 0%, rgba(5,8,17,0.18) 32%, transparent 60%);
+    pointer-events:none;
+    z-index:2;
+  }
+  .gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.35s ease;
+    filter: brightness(0.96) contrast(1.03);
+  }
+  .gallery-frame:hover {
+    transform: translateY(-6px);
+    border-color: rgba(243, 210, 122, 0.75);
+    box-shadow: 0 26px 55px rgba(0,0,0,0.7), 0 0 32px rgba(212, 175, 55, 0.22);
+  }
+  .gallery-frame:hover::after {
+    border-color: rgba(243, 210, 122, 0.7);
+  }
+  .gallery-frame:hover .gallery-img-wrap img {
+    transform: scale(1.06);
+    filter: brightness(1.05) contrast(1.05);
+  }
+  .gallery-frame:active {
+    transform: scale(0.97);
+  }
+
+  .gallery-shimmer {
+    position: absolute;
+    top: -50%; left: -150%; width: 90%; height: 200%;
+    background: linear-gradient(to right, transparent, rgba(255,246,214,0.16), transparent);
+    transform: skewX(-25deg) rotate(10deg);
+    z-index: 3;
+    pointer-events: none;
+    animation: shimmerMove 5.5s linear infinite;
+  }
+  @keyframes shimmerMove {
+    0% { left: -150%; }
+    100% { left: 160%; }
+  }
+
+  .gallery-label {
+    position: absolute;
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    z-index: 5;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #fbe7a1;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.95);
+    text-align: center;
+  }
+
+  .reveal-gallery {
+    opacity: 0;
+    transform: scale(0.93) translateY(42px);
+    transition: opacity 0.75s cubic-bezier(.2,.8,.2,1), transform 0.75s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal-gallery.in-view {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  @media (min-width: 768px) {
+    .gallery-stagger:nth-child(even) { margin-top: 2rem; }
+  }
+
+  @media (max-width:768px){
+    .cake-container{transform:scale(.86)}
+    .number-stat{font-size:2.1rem}
+    .stat-label{font-size:0.62rem; letter-spacing:0.12em}
+    .king-badge{right:8px; top:-16px; font-size:0.68rem; padding:8px 14px;}
+    .hero-title, .hero-title-2 { font-size: 3rem; }
+    .hero-name { font-size: 3.6rem; }
+    .section-title { font-size: 2.15rem; }
+    .body-text { font-size: 1rem; }
+    .marquee-text { font-size: 1.35rem; }
+    .orb { filter: blur(26px); opacity: 0.12; }
+    .wax-seal { width:64px; height:64px; top:-26px; right:20px; font-size:22px; }
+    .countdown-box { padding: 1.15rem 0.25rem; }
+    .countdown-label { font-size: 0.56rem; letter-spacing: 0.08em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND AUDIO (PROVIDED YAARIYAN SONG, TRIMMED TO START AT 0:30) -->
+<audio id="bgMusic" src="./yaariyan-main.mp3" preload="auto" autoplay loop playsinline>
+  <source src="./yaariyan-main.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO GIFT BOX OVERLAY -->
+<div id="intro" class="intro-overlay">
+  <div class="orb" style="top:10%;left:8%;width:240px;height:240px;background:var(--accent-2);opacity:0.18"></div>
+  <div class="orb" style="bottom:14%;right:8%;width:260px;height:260px;background:var(--sky);opacity:0.18;animation-delay:3s"></div>
+  <div class="text-center px-6 relative z-10 max-w-2xl">
+    <div class="eyebrow mb-4 animate-pulse">Shadab Malik has a surprise for</div>
+    <h1 class="font-display font-light gradient-text-anim name-glow mb-2 leading-tight" style="font-size:clamp(2.2rem,6vw,4.2rem);">Syed Dilawar Hussain Shah</h1>
+    <div class="font-vibes text-[var(--accent)] mb-3" style="font-size:clamp(2.8rem,8vw,4.8rem); text-shadow:0 0 24px rgba(243,210,122,0.45);">JAAN</div>
+    <div style="font-family:'Cinzel',serif; font-size:1rem; letter-spacing:0.32em; color:#cbd5e1; text-transform:uppercase; margin-bottom:3.8rem; font-weight:600;">30 · 12 · 2026</div>
+    <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open your surprise">
+      <div class="bow"><i class="fas fa-crown"></i></div>
+      <div class="lid"></div>
+      <div class="body"><div class="ribbon-v"></div></div>
+      <div class="ribbon-h"></div>
+    </div>
+    <p style="margin-top:2.8rem; font-family:'Cinzel',serif; color:#f3d27a; font-size:0.85rem; letter-spacing:0.28em; text-transform:uppercase; font-weight:600;" class="animate-pulse">Tap to unwrap your surprise</p>
+  </div>
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- AMBIENT GOLD SPARKLES & MOTES -->
+<div id="sparklesContainer" aria-hidden="true">
+  <div class="sparkle-drop" style="left:9%; animation-duration:13s; animation-delay:0s;"><i class="fas fa-star" style="color:#f3d27a; font-size:11px;"></i></div>
+  <div class="sparkle-drop" style="left:27%; animation-duration:16s; animation-delay:2.5s;"><i class="fas fa-diamond" style="color:#93c5fd; font-size:8px;"></i></div>
+  <div class="sparkle-drop" style="left:54%; animation-duration:14s; animation-delay:4.5s;"><i class="fas fa-star" style="color:#fbe7a1; font-size:10px;"></i></div>
+  <div class="sparkle-drop" style="left:76%; animation-duration:17s; animation-delay:1.2s;"><i class="fas fa-diamond" style="color:#d4af37; font-size:9px;"></i></div>
+  <div class="sparkle-drop" style="left:91%; animation-duration:15s; animation-delay:6s;"><i class="fas fa-star" style="color:#60a5fa; font-size:9px;"></i></div>
+</div>
+<div id="motesContainer" aria-hidden="true">
+  <div class="mote" style="left:16%; width:24px; height:24px; background:radial-gradient(circle at 30% 30%, rgba(243,210,122,0.28), transparent); animation-duration:19s; animation-delay:0s;"></div>
+  <div class="mote" style="left:46%; width:36px; height:36px; background:radial-gradient(circle at 30% 30%, rgba(96,165,250,0.22), transparent); animation-duration:23s; animation-delay:4s;"></div>
+  <div class="mote" style="left:74%; width:20px; height:20px; background:radial-gradient(circle at 30% 30%, rgba(212,175,55,0.26), transparent); animation-duration:17s; animation-delay:2s;"></div>
+  <div class="mote" style="left:88%; width:32px; height:32px; background:radial-gradient(circle at 30% 30%, rgba(147,197,253,0.2), transparent); animation-duration:21s; animation-delay:7s;"></div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero-bg min-h-screen relative flex flex-col justify-center pt-16 pb-12 md:pt-20 md:pb-24 overflow-hidden" id="heroSection">
+  <div class="orb" style="top:4%;left:4%;width:320px;height:320px;background:var(--accent-2)"></div>
+  <div class="orb" style="bottom:8%;right:4%;width:360px;height:360px;background:var(--sky);animation-delay:5s"></div>
+
+  <i class="fas fa-crown" style="position:absolute; top:14%; left:7%; font-size:28px; color:var(--accent); opacity:0.14; animation: galleryFloat 15s ease-in-out infinite;"></i>
+  <i class="fas fa-star" style="position:absolute; top:74%; right:8%; font-size:24px; color:var(--sky-soft); opacity:0.15; animation: galleryFloat 15s ease-in-out infinite; animation-delay:2s;"></i>
+
+  <div class="container mx-auto px-6 max-w-7xl grid lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+    <div class="lg:col-span-7" id="heroText">
+      <div class="inline-flex items-center gap-3 mb-7 reveal in-view">
+        <span class="h-px w-10 bg-gradient-to-r from-transparent to-[var(--accent)]"></span>
+        <span class="eyebrow">A celebration of brotherhood</span>
+        <span class="h-px w-10 bg-gradient-to-l from-transparent to-[var(--accent)]"></span>
+      </div>
+      <div class="reveal in-view">
+        <span class="mask-reveal"><h1 class="font-display font-light leading-[0.95] mb-1 hero-title text-white" style="font-size:clamp(3.3rem,8vw,6.8rem);">Happy</h1></span>
+      </div>
+      <div class="reveal in-view" style="transition-delay:.1s">
+        <span class="mask-reveal"><h1 class="font-display font-light italic leading-[0.95] mb-3 hero-title-2" style="font-size:clamp(3.3rem,8vw,6.8rem); color:#f3d27a;">Birthday</h1></span>
+      </div>
+      <div class="reveal in-view" style="transition-delay:.2s">
+        <span class="mask-reveal"><h2 class="font-vibes gradient-text-anim name-glow leading-tight hero-name" style="font-size:clamp(4rem,10vw,7.8rem); padding:0 0.28em 0.08em 0.06em;">JAAN</h2></span>
+      </div>
+      <p class="mt-2 font-regal text-xs md:text-sm tracking-[0.28em] uppercase text-slate-300 reveal in-view" style="transition-delay:.25s">
+        Syed Dilawar Hussain Shah
+      </p>
+      <p class="mt-7 max-w-xl body-text reveal in-view" style="transition-delay:.3s">
+        May Allah fill your 23rd year with endless blessings, barakah, unshakable peace, and success in every single step you take. May every silent dua of yours be accepted, may your smile never fade, and may our brotherhood stay strong forever — with all my prayers, <span class="color-shift font-semibold">Shadab Malik</span>.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-between sm:justify-start gap-4 sm:gap-7 md:gap-9 reveal in-view" style="transition-delay:.4s">
+        <div>
+          <div class="number-stat">23</div>
+          <div class="stat-label mt-2">Years of blessings</div>
+        </div>
+        <div class="h-12 w-px bg-gradient-to-b from-transparent via-[var(--accent-2)] to-transparent"></div>
+        <div>
+          <div class="number-stat">30.12</div>
+          <div class="stat-label mt-2">Your golden day</div>
+        </div>
+        <div class="h-12 w-px bg-gradient-to-b from-transparent via-[var(--accent-2)] to-transparent"></div>
+        <div>
+          <div class="number-stat">∞</div>
+          <div class="stat-label mt-2">Duas from Shadab</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 reveal in-view" style="transition-delay:.3s" id="heroImageWrap">
+      <div class="photo-frame relative max-w-md mx-auto">
+        <div class="king-badge">
+          <i class="fas fa-crown"></i>
+          <span>Birthday King My JAAN</span>
+        </div>
+        <div class="relative overflow-hidden rounded-md border border-[var(--border)] shadow-2xl">
+          <img
+            src="./WhatsApp%20Image%202026-12-29%20at%207.47.58%20PM.jpeg"
+            alt="Syed Dilawar Hussain Shah"
+            class="w-full h-[460px] md:h-[560px] object-cover"
+            style="object-position: center 22%;"
+            loading="eager">
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/80 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+        <div class="absolute -bottom-4 left-3 md:-bottom-5 md:-left-6 bg-gradient-to-r from-[var(--bg-2)] to-[var(--bg-3)] border border-[var(--border)] px-5 py-3 rounded-sm shadow-xl z-10">
+          <div class="font-regal gradient-text-anim text-xs md:text-sm tracking-[0.22em] uppercase font-semibold">Brother For Life</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative mt-14 lg:mt-0 lg:absolute lg:bottom-6 lg:left-1/2 lg:-translate-x-1/2 flex flex-col items-center gap-2 z-10" style="font-family:'Cinzel',serif; color:#f3d27a; font-size:0.7rem; letter-spacing:0.28em; text-transform:uppercase; font-weight:600;">
+    <span class="color-shift">scroll for surprise</span>
+    <div class="w-px h-10 bg-gradient-to-b from-[var(--accent)] to-transparent animate-pulse"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y border-[var(--border)] py-5 overflow-hidden bg-gradient-to-r from-[var(--bg-2)] via-[var(--bg-3)] to-[var(--bg-2)] relative">
+  <div class="marquee font-regal">
+    <span class="marquee-text mx-8 color-shift font-semibold">HAPPY BIRTHDAY DILAWAR</span>
+    <span class="text-xl mx-4 text-[var(--accent-2)]">✦</span>
+    <span class="marquee-text mx-8 text-slate-200 font-medium">30 · 12 · 2026</span>
+    <span class="text-xl mx-4 text-[var(--sky)]">◆</span>
+    <span class="marquee-text mx-8 color-shift font-semibold">BIRTHDAY KING MY JAAN</span>
+    <span class="text-xl mx-4 text-[var(--accent-2)]">✦</span>
+    <span class="marquee-text mx-8 text-slate-200 font-medium">FROM SHADAB MALIK</span>
+    <span class="text-xl mx-4 text-[var(--sky)]">◆</span>
+    <span class="marquee-text mx-8 color-shift font-semibold">HAPPY BIRTHDAY DILAWAR</span>
+    <span class="text-xl mx-4 text-[var(--accent-2)]">✦</span>
+    <span class="marquee-text mx-8 text-slate-200 font-medium">30 · 12 · 2026</span>
+    <span class="text-xl mx-4 text-[var(--sky)]">◆</span>
+    <span class="marquee-text mx-8 color-shift font-semibold">BIRTHDAY KING MY JAAN</span>
+    <span class="text-xl mx-4 text-[var(--accent-2)]">✦</span>
+    <span class="marquee-text mx-8 text-slate-200 font-medium">FROM SHADAB MALIK</span>
+    <span class="text-xl mx-4 text-[var(--sky)]">◆</span>
+  </div>
+</div>
+
+<!-- LETTER SECTION -->
+<section class="py-16 md:py-24 px-6 relative bg-[var(--bg)]">
+  <div class="max-w-3xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="eyebrow mb-3">A letter from the heart</div>
+      <h2 class="font-display section-title font-light italic">for my <span class="gradient-text-anim">best friend</span></h2>
+    </div>
+    <div class="letter-paper p-8 sm:p-12 md:p-16 reveal" style="transition-delay:.15s">
+      <div class="wax-seal"><i class="fas fa-crown"></i></div>
+      <div class="font-vibes mb-6" style="font-size:clamp(2.2rem,5vw,2.9rem); color:#8a641c;">My Dear JAAN,</div>
+      <div class="space-y-5 font-serif-italic leading-relaxed" style="color:#14213d;">
+        <p style="font-size:1.25rem; line-height:1.85;">Having you in my life is honestly one of the greatest blessings and fortunes I could ever ask for. Meeting you was a beautiful part of my journey, and I will always be grateful to Allah for bringing someone like you into my life.</p>
+        <p style="font-size:1.25rem; line-height:1.85;">The memories we've made, the moments we've shared, the laughter, and even the little things will always have a special place in my heart. No matter how much life changes or where the future takes us, I hope our friendship remains just as strong forever. This bond, this togetherness, and this beautiful friendship will always be remembered and cherished until my last breath.</p>
+        <p style="font-size:1.25rem; line-height:1.85;">On your special day, I pray that Allah blesses you with endless happiness, success, good health, peace, and countless reasons to smile. May every dream of yours come true, may you achieve everything you wish for, and may you always stay happy and successful.</p>
+        <p style="font-size:1.25rem; line-height:1.85;">I also pray that Allah keeps us together like this forever, protects our friendship from every hardship, and fills both our lives with beautiful moments, endless happiness, and countless blessings.</p>
+        <p style="font-size:1.25rem; line-height:1.85;">Some friendships are not just a part of life; they become a part of the heart. And you will always be that special person in my life.</p>
+        <p style="font-size:1.25rem; line-height:1.85;">Stay blessed, keep smiling, and never change. Here's to more memories, more laughter, and a friendship that lasts a lifetime.</p>
+        <p class="pt-6 font-serif-italic" style="font-size:1.35rem; color:#8a641c;">Forever your brother &amp; best friend,<br>
+          <span class="font-vibes block mt-1" style="font-size:clamp(2.6rem,6vw,3.4rem); color:#0c172e;">Shadab Malik</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY (8 BALANCED PORTRAIT FRAMES) -->
+<section class="py-20 md:py-28 px-5 sm:px-6 bg-gradient-to-b from-[var(--bg)] via-[var(--bg-2)] to-[var(--bg)] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="eyebrow mb-3">A gallery of brotherhood</div>
+      <h2 class="font-display section-title font-light">Moments we <em class="italic gradient-text-anim">keep forever</em></h2>
+      <p class="mt-4 text-slate-300" style="font-size:1.05rem;">Every frame, a story. Every memory, a blessing. Tap any photo to view full size.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 md:gap-6 items-start">
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.05s; animation-delay:0s;">
+        <div class="gallery-frame" onclick="openLightbox(0)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./WhatsApp%20Image%202026-12-29%20at%207.47.58%20PM.jpeg" alt="Dilawar — Birthday King" style="object-position:center 22%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Birthday King</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.12s; animation-delay:0.8s;">
+        <div class="gallery-frame" onclick="openLightbox(1)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./9..jpeg" alt="Shadab and Dilawar under the evening sky" style="object-position:center 72%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Under One Sky</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.19s; animation-delay:1.6s;">
+        <div class="gallery-frame" onclick="openLightbox(2)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./3..jpeg" alt="Dilawar in grey shalwar kameez" style="object-position:center 24%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Pure Class</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.26s; animation-delay:2.4s;">
+        <div class="gallery-frame" onclick="openLightbox(3)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./1..jpeg" alt="Shadab and Dilawar shaking hands in the mountains" style="object-position:center 68%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Brotherhood</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.33s; animation-delay:0.4s;">
+        <div class="gallery-frame" onclick="openLightbox(4)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./2...jpeg" alt="Shadab and Dilawar sitting together" style="object-position:center 68%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Always Got You</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.4s; animation-delay:1.2s;">
+        <div class="gallery-frame" onclick="openLightbox(5)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./7..jpeg" alt="Dilawar in dark green shalwar kameez" style="object-position:center 24%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Golden Hour</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.47s; animation-delay:2s;">
+        <div class="gallery-frame" onclick="openLightbox(6)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./4..jpeg" alt="Shadab and Dilawar together outdoors" style="object-position:center 28%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Day One Energy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-stagger reveal-gallery gallery-float" style="transition-delay:.54s; animation-delay:2.8s;">
+        <div class="gallery-frame" onclick="openLightbox(7)">
+          <div class="gallery-corner gc-tl"></div><div class="gallery-corner gc-tr"></div>
+          <div class="gallery-corner gc-bl"></div><div class="gallery-corner gc-br"></div>
+          <div class="gallery-img-wrap">
+            <img src="./5..jpeg" alt="Dilawar portrait checking watch" style="object-position:center 20%;" loading="lazy">
+            <div class="gallery-shimmer"></div>
+            <div class="gallery-label">Timeless</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BROTHERHOOD MEMORY CARDS -->
+<section class="py-20 md:py-24 px-6 bg-gradient-to-b from-[var(--bg)] via-[var(--bg-2)] to-[var(--bg)] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="eyebrow mb-3">why you're one of a kind</div>
+      <h2 class="font-display section-title font-light italic">Brotherhood <span class="gradient-text-anim">beyond words</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="memory-card p-8 reveal">
+        <div class="icon text-3xl mb-4"><i class="fas fa-handshake"></i></div>
+        <h3 class="font-display mb-3">Unbreakable Loyalty</h3>
+        <p>No matter how tough the road gets, you stand tall beside the people you care about. True loyalty like yours is rare, and I never take it for granted.</p>
+      </div>
+      <div class="memory-card p-8 reveal" style="transition-delay:.08s">
+        <div class="icon text-3xl mb-4" style="animation-delay:.5s"><i class="fas fa-shield-alt"></i></div>
+        <h3 class="font-display mb-3">Your Strength</h3>
+        <p>Calm under pressure, steady through every storm. You carry responsibilities with grace and still find a way to keep everyone around you smiling.</p>
+      </div>
+      <div class="memory-card p-8 reveal" style="transition-delay:.16s">
+        <div class="icon text-3xl mb-4" style="animation-delay:1s"><i class="fas fa-laugh-squint"></i></div>
+        <h3 class="font-display mb-3">Endless Laughter</h3>
+        <p>The random conversations, unforgettable hangouts, and laughs that turn ordinary days into memories we'll look back on for a lifetime.</p>
+      </div>
+      <div class="memory-card p-8 reveal" style="transition-delay:.24s">
+        <div class="icon text-3xl mb-4" style="animation-delay:1.5s"><i class="fas fa-gem"></i></div>
+        <h3 class="font-display mb-3">Your Pure Heart</h3>
+        <p>A rare soul with genuine intentions and honest respect. Meeting a friend with a heart as clean as yours is honestly one of Allah's finest blessings.</p>
+      </div>
+      <div class="memory-card p-8 reveal" style="transition-delay:.32s">
+        <div class="icon text-3xl mb-4" style="animation-delay:2s"><i class="fas fa-compass"></i></div>
+        <h3 class="font-display mb-3">Always My Go-To</h3>
+        <p>Through late-night talks, big plans, and silent understandings — you're more than a best friend, you're family I got to choose.</p>
+      </div>
+      <div class="memory-card p-8 reveal" style="transition-delay:.4s">
+        <div class="icon text-3xl mb-4" style="animation-delay:2.5s"><i class="fas fa-star-and-crescent"></i></div>
+        <h3 class="font-display mb-3">My Constant Duas</h3>
+        <p>In every prayer, I ask Allah to protect your peace, multiply your success, open every closed door for you, and keep us united forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE CAKE -->
+<section class="py-20 md:py-24 px-6 relative overflow-hidden bg-[var(--bg)]">
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <div class="eyebrow mb-3 reveal">make a wish &amp; a dua</div>
+    <h2 class="font-display section-title font-light italic mb-16 reveal">Blow out the <span class="gradient-text-anim">candles</span></h2>
+
+    <div class="cake-container reveal" id="cakeContainer">
+      <div class="cake-aura"></div>
+      <div class="cake-topper">JAAN</div>
+      <div class="candles-row">
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+      </div>
+      <div class="cake-tier top">
+        <div class="cake-frosting"></div>
+        <div class="cake-dots top-pos"></div>
+      </div>
+      <div class="cake-tier middle">
+        <div class="cake-frosting"></div>
+        <div class="cake-dots"></div>
+      </div>
+      <div class="cake-tier bottom">
+        <div class="cake-frosting"></div>
+        <div class="cake-dots"></div>
+      </div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <button id="blowCandlesBtn" class="mt-10 px-9 py-4 font-regal tracking-[0.2em] uppercase text-xs sm:text-sm btn-glow reveal" style="font-weight:700;">
+      <i class="fas fa-wind mr-2"></i> Blow the candles
+    </button>
+
+    <div id="wishMessage" class="mt-10 opacity-0 transition-opacity duration-1000">
+      <p class="font-vibes gradient-text-anim name-glow" style="font-size:clamp(2.5rem, 6vw, 3.8rem);">May every dua come true...</p>
+      <p class="mt-3 text-slate-300" style="font-size:1.05rem; letter-spacing:0.04em;">May Allah bless this new chapter of your life with light, peace, and endless barakah. Ameen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN TO NEXT BIRTHDAY -->
+<section class="py-20 px-6 bg-gradient-to-b from-[var(--bg-2)] to-[var(--bg)] border-y border-[var(--border)] relative overflow-hidden">
+  <div class="max-w-5xl mx-auto text-center relative z-10">
+    <div class="eyebrow mb-3 reveal">until your next chapter</div>
+    <h2 class="font-display mb-10 reveal" style="font-size:clamp(1.9rem, 5vw, 3rem); color:#ffffff; font-weight:300; font-style:italic;">The countdown to <span class="gradient-text-anim" id="cdAgeWord">twenty-three</span></h2>
+    <div class="grid grid-cols-4 gap-3 sm:gap-5 md:gap-8 reveal" id="countdown">
+      <div class="countdown-box">
+        <div class="countdown-num" id="cd-days">--</div>
+        <div class="countdown-label mt-2">Days</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cd-hours">--</div>
+        <div class="countdown-label mt-2">Hours</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cd-mins">--</div>
+        <div class="countdown-label mt-2">Minutes</div>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-num" id="cd-secs">--</div>
+        <div class="countdown-label mt-2">Seconds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL WISHES -->
+<section class="py-24 md:py-28 px-6 relative overflow-hidden bg-[var(--bg)]">
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <div class="eyebrow mb-3 reveal">and so, my final dua</div>
+    <h2 class="font-display section-title font-light italic mb-10 reveal">For the <span class="gradient-text-anim">years ahead</span></h2>
+    <div class="space-y-6 max-w-2xl mx-auto reveal">
+      <p class="final-wish">May Allah always keep you happy, bless you with success in every step of life, and grant you all the happiness your heart wishes for. May He always protect our friendship and keep us together just like this until our very last breath. Ameen. ❤️🤲</p>
+    </div>
+
+    <div class="mt-16 reveal">
+      <div class="font-vibes glow-text" style="font-size:clamp(3.2rem, 8vw, 4.8rem); color:#f3d27a;">Happy Birthday</div>
+      <div class="font-display font-light mt-2 gradient-text-anim name-glow leading-tight" style="font-size:clamp(2.4rem, 6.5vw, 4.8rem);">Syed Dilawar Hussain Shah</div>
+      <div class="font-vibes text-[var(--gold-soft)] mt-1" style="font-size:clamp(2.6rem, 7vw, 4rem);">JAAN</div>
+      <div class="mt-6 font-regal" style="font-size:0.85rem; letter-spacing:0.3em; color:#cbd5e1; text-transform:uppercase; font-weight:600;">30 · 12 · 2003 — 30 · 12 · 2026</div>
+      <div class="mt-8 inline-flex items-center gap-3 px-6 py-3 border border-[var(--border)] bg-[var(--card)] rounded-full shadow-lg">
+        <i class="fas fa-crown text-[var(--accent)]"></i>
+        <span class="font-regal" style="font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:#dfd6bc; font-weight:600;">with all my duas,</span>
+        <span class="font-vibes gradient-text-anim" style="font-size:1.95rem;">Shadab Malik</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6 border-t border-[var(--border)] text-center bg-gradient-to-b from-[var(--bg-2)] to-[var(--bg)] relative overflow-hidden">
+  <div class="relative z-10">
+    <p class="font-vibes gradient-text-anim mb-2" style="font-size:2.4rem;">made with brotherhood &amp; duas, just for you</p>
+    <p class="font-regal" style="font-size:0.78rem; letter-spacing:0.28em; text-transform:uppercase; color:#cbd5e1; font-weight:600;">a surprise by <span class="color-shift font-bold">Shadab Malik</span></p>
+    <div class="mt-6 flex items-center justify-center gap-4 text-[var(--accent-2)] opacity-75">
+      <span class="h-px w-12 bg-current"></span>
+      <i class="fas fa-crown text-xs"></i>
+      <span class="h-px w-12 bg-current"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <button class="absolute top-6 right-6 text-[var(--accent)] hover:text-white text-3xl z-10 transition-colors" aria-label="Close">
+    <i class="fas fa-times"></i>
+  </button>
+  <button class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 text-[var(--accent)] hover:text-white text-2xl z-10 p-2 transition-colors" onclick="event.stopPropagation();navLightbox(-1)" aria-label="Previous">
+    <i class="fas fa-chevron-left"></i>
+  </button>
+  <button class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 text-[var(--accent)] hover:text-white text-2xl z-10 p-2 transition-colors" onclick="event.stopPropagation();navLightbox(1)" aria-label="Next">
+    <i class="fas fa-chevron-right"></i>
+  </button>
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Dilawar & Shadab">
+    <p id="lightboxCaption" class="mt-4 font-regal text-xs sm:text-sm tracking-[0.22em] uppercase text-[var(--accent)]"></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script>
+  const galleryItems = [
+    { src: "./WhatsApp%20Image%202026-12-29%20at%207.47.58%20PM.jpeg", caption: "Birthday King" },
+    { src: "./9..jpeg", caption: "Under One Sky" },
+    { src: "./3..jpeg", caption: "Pure Class" },
+    { src: "./1..jpeg", caption: "Brotherhood" },
+    { src: "./2...jpeg", caption: "Always Got You" },
+    { src: "./7..jpeg", caption: "Golden Hour" },
+    { src: "./4..jpeg", caption: "Day One Energy" },
+    { src: "./5..jpeg", caption: "Timeless" }
+  ];
+
+  // Autoplay ONLY the provided Yaariyan song (trimmed cleanly at 0:30 with smooth fade-in)
+  const bgMusic = document.getElementById('bgMusic');
+  const TARGET_VOLUME = 0.85;
+  bgMusic.volume = 0;
+  let audioStarted = false;
+
+  function fadeInAudio(durationMs = 500) {
+    try {
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        bgMusic.volume = TARGET_VOLUME * progress;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    } catch (_) {
+      bgMusic.volume = TARGET_VOLUME;
+    }
+  }
+
+  function tryStartAudio() {
+    if (audioStarted || !bgMusic) return;
+    bgMusic.volume = 0;
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        audioStarted = true;
+        fadeInAudio(500);
+        removeAudioUnlockListeners();
+      }).catch(() => {
+        // Browser blocked unmuted autoplay before interaction; will retry silently on first gesture.
+      });
+    }
+  }
+
+  function removeAudioUnlockListeners() {
+    ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+      document.removeEventListener(evt, tryStartAudio, true);
+    });
+  }
+
+  ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, tryStartAudio, { capture: true, passive: true });
+  });
+
+  // Attempt autoplay immediately on load
+  tryStartAudio();
+  document.addEventListener('DOMContentLoaded', tryStartAudio);
+  window.addEventListener('load', tryStartAudio);
+
+  // Intro Gift Box Logic
+  const intro = document.getElementById('intro');
+  const giftBox = document.getElementById('giftBox');
+  let celebrationStarted = false;
+
+  function openSurprise(){
+    if(celebrationStarted) return;
+    celebrationStarted = true;
+    tryStartAudio();
+    intro.classList.add('hidden-intro');
+    setTimeout(()=>{
+      burstConfetti();
+      showToast('Happy Birthday, JAAN! — From Shadab Malik');
+    }, 550);
+  }
+  giftBox.addEventListener('click', openSurprise);
+  giftBox.addEventListener('touchend', (e) => { e.preventDefault(); openSurprise(); });
+  giftBox.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSurprise(); } });
+
+  // Confetti Canvas (Midnight Gold & Royal Blue Palette)
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  let confetti = [];
+  let fireworksActive = false;
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const colors = ['#f3d27a','#d4af37','#fbe7a1','#60a5fa','#93c5fd','#f8f5ee','#f59e0b'];
+
+  function spawnConfetti(x, y, count=55, isFirework=false){
+    for(let i=0;i<count;i++){
+      const angle = Math.random() * Math.PI * 2;
+      const speed = isFirework ? Math.random() * 6 + 2 : 0;
+      confetti.push({
+        x, y,
+        vx: isFirework ? Math.cos(angle) * speed : (Math.random()-.5)*16,
+        vy: isFirework ? Math.sin(angle) * speed : Math.random()*-16 - 6,
+        g: 0.34,
+        size: Math.random()*6 + 4,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*360,
+        rs: (Math.random()-.5)*12,
+        life: 1,
+        shape: Math.random() > 0.45 ? 'rect' : 'circle'
+      });
+    }
+  }
+
+  function burstConfetti(){
+    const cx = window.innerWidth/2, cy = window.innerHeight/2;
+    spawnConfetti(cx, cy, 75);
+    setTimeout(()=>spawnConfetti(window.innerWidth*0.28, cy*0.78, 40), 180);
+    setTimeout(()=>spawnConfetti(window.innerWidth*0.72, cy*0.78, 40), 360);
+  }
+
+  function launchFireworks() {
+    if(!fireworksActive) return;
+    const x = Math.random() * window.innerWidth;
+    const y = window.innerHeight * (0.18 + Math.random() * 0.32);
+    spawnConfetti(x, y, 28, true);
+    setTimeout(launchFireworks, Math.random() * 900 + 450);
+  }
+
+  function animateConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti = confetti.filter(p => p.life > 0 && p.y < canvas.height + 50);
+    confetti.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.99; p.rot += p.rs; p.life -= 0.012;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      if(p.shape === 'rect') ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+      else { ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill(); }
+      ctx.restore();
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+
+  // Scroll Reveal Observer
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-gallery').forEach(el => revealObserver.observe(el));
+
+  // Lightbox Logic
+  let currentImg = 0;
+  function updateLightbox(){
+    const item = galleryItems[currentImg];
+    document.getElementById('lightboxImg').src = item.src;
+    document.getElementById('lightboxCaption').textContent = item.caption;
+  }
+  function openLightbox(i){
+    currentImg = i;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+  function navLightbox(dir){
+    currentImg = (currentImg + dir + galleryItems.length) % galleryItems.length;
+    updateLightbox();
+  }
+  document.addEventListener('keydown', e=>{
+    if(document.getElementById('lightbox').classList.contains('open')){
+      if(e.key === 'Escape') closeLightbox();
+      if(e.key === 'ArrowRight') navLightbox(1);
+      if(e.key === 'ArrowLeft') navLightbox(-1);
+    }
+  });
+
+  // Cake Blow / Relight Logic
+  const blowBtn = document.getElementById('blowCandlesBtn');
+  let candlesBlown = false;
+  blowBtn.addEventListener('click', ()=>{
+    if(candlesBlown){
+      document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+      document.querySelectorAll('.smoke').forEach(s => s.classList.remove('rise'));
+      document.getElementById('wishMessage').style.opacity = '0';
+      fireworksActive = false;
+      candlesBlown = false;
+      blowBtn.innerHTML = '<i class="fas fa-wind mr-2"></i> Blow the candles';
+      return;
+    }
+    candlesBlown = true;
+    const flames = document.querySelectorAll('.flame');
+    const smokes = document.querySelectorAll('.smoke');
+    flames.forEach((f, i)=>{
+      setTimeout(()=>{
+        f.classList.add('out');
+        smokes[i].classList.add('rise');
+        const rect = f.getBoundingClientRect();
+        const s = document.createElement('div');
+        s.className = 'star-burst';
+        s.innerHTML = '<i class="fas fa-star"></i>';
+        s.style.left = (rect.left + rect.width/2 - 10) + 'px';
+        s.style.top = rect.top + 'px';
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(), 2000);
+      }, i * 180);
+    });
+    setTimeout(()=>{
+      document.getElementById('wishMessage').style.opacity = '1';
+      burstConfetti();
+      fireworksActive = true;
+      launchFireworks();
+      showToast('Happy birthday My JAAN DILAWAR');
+    }, 1150);
+    blowBtn.innerHTML = '<i class="fas fa-redo mr-2"></i> Relight candles';
+  });
+
+  // Countdown to Next Dec 30 Birthday (Birth Year: 2003)
+  const ageWords = {
+    22: 'twenty-two', 23: 'twenty-three', 24: 'twenty-four', 25: 'twenty-five',
+    26: 'twenty-six', 27: 'twenty-seven', 28: 'twenty-eight', 29: 'twenty-nine', 30: 'thirty'
+  };
+  let prevSecs = -1;
+  function updateCountdown(){
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 11, 30, 0, 0, 0); // Dec 30 (month is 0-indexed)
+    if(now >= target) target = new Date(year + 1, 11, 30, 0, 0, 0);
+
+    const nextAge = target.getFullYear() - 2003;
+    const ageWordEl = document.getElementById('cdAgeWord');
+    if (ageWordEl) ageWordEl.textContent = ageWords[nextAge] || String(nextAge);
+
+    const diff = target - now;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+
+    const secEl = document.getElementById('cd-secs');
+    secEl.textContent = String(s).padStart(2,'0');
+
+    if(s !== prevSecs){
+      secEl.classList.remove('pulse');
+      void secEl.offsetWidth;
+      secEl.classList.add('pulse');
+      prevSecs = s;
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Toast
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 3200);
+  }
+</script>
+
+</body>
+</html>
